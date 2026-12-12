@@ -465,9 +465,10 @@ window.PrivateBin = (function () {
          * magnet links have no authority, so they are checked by testing
          * that at least one character follows the query sign.
          *
-         * A period ending a sentence or a comma is kept out of the link,
-         * unless it belongs to the URL's query or fragment, where it is
-         * significant.
+         * A period ending a sentence or a comma is kept out of the link.
+         * A trailing punctuation mark inside a query or fragment is
+         * significant, so it is only stripped when no ? or # appeared in
+         * the candidate before it.
          *
          * @name   Helper.candidate2link
          * @private
@@ -477,7 +478,7 @@ window.PrivateBin = (function () {
          */
         function candidate2link(match) {
             let lastChar = match.at(-1);
-            if (/[.,:]/.test(lastChar)) {
+            if (/[.,:]/.test(lastChar) && !/[?#]/.test(match)) {
                 match = match.slice(0, -1);
             } else {
                 lastChar = '';
